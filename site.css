@@ -197,7 +197,7 @@ footer a:last-child svg { transform: rotate(180deg) }
 
   .bar { font-size: 12px }
   .social { gap: 10px }
-  .bar span svg, .social a:last-child svg { display: none }
+  .bar span svg { display: none }
   .brand { gap: 8px }
   nav { gap: 25px }
   .brand svg { width: 38px }
