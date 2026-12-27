@@ -1,0 +1,204 @@
+:root {
+  --accent: #51545a;
+  --inset: clamp(24px, 6.4vw, 126px);
+  color-scheme: light;
+  --paper: #f8f8f6;
+  --ink: #111;
+  --line: #d5d5d5;
+  --soft: #505055;
+  --link: #494b51;
+  --display: "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body, p, h1, h2 { margin: 0 }
+body {
+  font: 16px/1.5 "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { color: white; background: var(--accent) }
+a { color: inherit; text-decoration: none }
+a:hover { color: var(--link) }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 5px }
+.symbols { position: absolute; width: 0; height: 0 }
+svg { width: 1.15em; height: 1.15em; flex: none }
+svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.wrap { width: min(100% - 2 * var(--inset), 1480px); margin-inline: auto }
+.skip { position: absolute; top: -100px; padding: 8px; background: var(--paper); z-index: 2 }
+.skip:focus { top: 0 }
+.cover { min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; position: relative; background: var(--paper) }
+header, nav, .bar, .bar span, .social, .credentials, footer { display: flex; align-items: center }
+header, .bar, footer { justify-content: space-between }
+header { position: relative; height: clamp(86px, 12svh, 126px); font-size: 15px; font-weight: 500 }
+header a, .bar a, footer a, .credentials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 42px;
+}
+.brand svg { width: 54px; height: auto }
+nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(30px, 3.3vw, 60px) }
+nav a { color: var(--soft) }
+nav a:hover { color: var(--ink) }
+
+.email { border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 40px; padding: 0 19px }
+.email:hover { border-color: currentColor }
+.email .mail { display: none }
+
+h1 {
+  font: 560 18px/1.2 var(--display);
+  letter-spacing: -.042em;
+}
+h1 small { display: block; margin-top: 3px; color: var(--soft); font-size: 14px; font-weight: 400; line-height: 1.35; letter-spacing: -.01em }
+.brand { gap: 18px }
+.studio {
+  position: relative;
+  flex: 1;
+  min-height: 210px;
+  mix-blend-mode: multiply;
+}
+
+canvas { width: 100%; height: 100%; position: absolute; inset: 0 }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center bottom / max(100%, 125svh) auto no-repeat url(assets/horizon.webp);
+  mask-image: linear-gradient(transparent 55%, #000 73%, #000 83%, transparent 97%);
+  mix-blend-mode: multiply;
+}
+
+.bar {
+  position: relative;
+  min-height: clamp(80px, 12svh, 130px);
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+.bar span { gap: 10px; color: var(--soft) }
+.bar span svg { width: 20px; height: 20px; stroke-width: 1.35 }
+.social { gap: clamp(18px, 2.4vw, 40px) }
+.social svg { color: var(--soft); width: .95em; height: .95em }
+
+section.wrap {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  column-gap: max(48px, 6%);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+section + section, footer { border-top: 1px solid var(--line) }
+h2 { font: 520 clamp(32px, 3.45vw, 60px)/1.06 var(--display); letter-spacing: -.072em; max-width: 7em }
+.rows { font-size: clamp(18px, 1.46vw, 25px); letter-spacing: -.02em }
+summary, .product {
+  display: grid;
+  grid-template-columns: 29% 1fr 24px;
+  gap: 4%;
+  align-items: start;
+  padding: 1.5em 0;
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+  grid-template-columns: 1fr auto 20px;
+  align-items: first baseline;
+  column-gap: 3%;
+}
+.job { color: var(--soft); font-size: .94em; text-align: right }
+
+summary::-webkit-details-marker { display: none }
+summary:focus-visible { outline: none }
+summary:focus-visible::after { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px }
+summary::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  align-self: start;
+  margin-top: calc(.72em - 9px);
+  background: linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,
+              linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;
+}
+details[open] summary::after { background-size: 0, 100% 2px }
+summary:hover, summary:hover .place { color: var(--link) }
+details:first-child summary { padding-top: .45em }
+details + details, .product { border-top: 1px solid var(--line) }
+.place { font: 580 1.16em/1.25 var(--display); letter-spacing: -.046em }
+.story { max-width: 62ch; padding: 0 8% 1.8em 0; color: var(--soft); font-size: .88em; line-height: 1.6 }
+details[open] summary { padding-bottom: .75em }
+.intro { font-size: 1.33em; line-height: 1.35; letter-spacing: -.04em; text-wrap: pretty; margin-bottom: 1.4em; max-width: 36em }
+.intro a, .credentials a { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px }
+.portrait { margin-top: 2em; border-radius: 50% }
+#about p:not(.intro) { color: var(--soft); margin-bottom: 1em; max-width: 62ch }
+.credentials { flex-wrap: wrap; gap: 0 2em; font-size: 16px }
+footer { padding-block: 3em }
+.address { font: 500 clamp(18px, 2.5vw, 42px) var(--display); letter-spacing: -.055em }
+footer a:last-child svg { transform: rotate(180deg) }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  a, summary { transition: color .2s, background-color .2s, border-color .2s }
+}
+
+@media (max-width: 1060px) {
+  :root { --inset: 4.6vw }
+  section.wrap { display: block }
+  h2 { margin-bottom: 36px }
+  #about > div:first-child { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px }
+  #about h2, .portrait { margin: 0 }
+  .portrait { width: 90px; height: 90px }
+  .brand { gap: 12px }
+  .brand svg { width: 46px }
+  h1 { font-size: 16px }
+
+  nav { gap: 22px }
+  .social { gap: 16px }
+}
+@media (max-width: 760px) {
+  :root { --inset: 6vw }
+  header { height: 86px; font-size: 14px }
+  nav {
+    top: calc(100% + 6px);
+    gap: 34px;
+    font-size: 15px;
+    z-index: 1;
+  }
+  .brand svg { width: 42px }
+
+  .email { border: none; padding: 0; width: 36px }
+  .email .mail { display: block; width: 20px; height: 20px }
+  .email span, .email svg:last-child { display: none }
+  .studio { margin-top: 52px }
+  .bar { font-size: clamp(12px, 3.4vw, 14px); min-height: 84px }
+  .bar span { gap: 6px }
+  .bar span svg { width: 16px; height: 16px }
+  .bar a { gap: .2em }
+  .social { gap: 14px }
+
+  .cover::before { background-size: auto 61svh; background-position: 68% bottom }
+  h2 { max-width: none; font-size: 34px }
+  summary, .product { padding-block: 22px }
+  .product { grid-template-columns: 1fr 24px; gap: 12px }
+  .product svg { grid-area: 1 / 2 }
+  .place { display: flex; align-items: center; gap: 14px; font-size: 1.15em }
+  summary { grid-template-columns: 1fr auto 16px; gap: 12px }
+  summary::after { width: 16px; height: 16px }
+  .job { font-size: clamp(13px, 3.8vw, 16px) }
+  .product span + span { grid-column: 1 / 3 }
+  .story { padding: 0 0 28px }
+  .intro { font-size: 22px }
+  .portrait { width: 76px; height: 76px }
+  footer { flex-wrap: wrap; gap: 10px; padding-block: 30px }
+  .address { font-size: min(6vw, 22px) }
+}
+@media (max-width: 370px) {
+  :root { --inset: 4.5vw }
+  summary { column-gap: 9px }
+  .place { font-size: 1.05em }
+
+  .bar { font-size: 12px }
+  .social { gap: 10px }
+  .bar span svg, .social a:last-child svg { display: none }
+  .brand { gap: 8px }
+  nav { gap: 25px }
+  .brand svg { width: 38px }
+}
